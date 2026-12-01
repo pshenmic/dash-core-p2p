@@ -361,10 +361,10 @@ cross-spawn@^7.0.6:
     shebang-command "^2.0.0"
     which "^2.0.1"
 
-dash-core-sdk@1.1.6-dev.1:
-  version "1.1.6-dev.1"
-  resolved "https://registry.yarnpkg.com/dash-core-sdk/-/dash-core-sdk-1.1.6-dev.1.tgz#cf4922c442d0a02fe5819d78d95b16c1e38beb29"
-  integrity sha512-ScC9dzCQg78g8SttnJ+u4dnS9Q1oh1AV64CvUPmrD6ZwBwQkQsoVRSEQUlkctrAc5++0SNLOI4MlokX8As57nw==
+dash-core-sdk@1.1.7:
+  version "1.1.7"
+  resolved "https://registry.yarnpkg.com/dash-core-sdk/-/dash-core-sdk-1.1.7.tgz#eb99cf2b82fda2f2cc15412ed221f6c7f786aad3"
+  integrity sha512-LRCixjo9gOqHvnd7WzNEA3I2MFHWw/BLtruuM4fbaqLoLir7wCKrs+TwPW9zw1hHNj74AU73wk73vTrFo43tvg==
   dependencies:
     "@dashevo/x11-hash-js" "^1.0.2"
     "@noble/curves" "^2.0.1"
@@ -378,7 +378,7 @@ dash-core-sdk@1.1.6-dev.1:
     bloom-filter "^0.2.0"
     cbor2 "^2.3.0"
     imurmurhash "^0.1.4"
-    protoc "^32.1.0"
+    protoc "^36.2.0"
     typescript "^5.9.2"
     ws "^8.18.3"
 
@@ -763,10 +763,10 @@ picomatch@^2.0.4, picomatch@^2.2.1:
   resolved "https://registry.yarnpkg.com/picomatch/-/picomatch-2.3.1.tgz#3ba3833733646d9d3e4995946c1365a67fb07a42"
   integrity sha512-JU3teHTNjmE2VCGFzuY8EXzCDVwEqB2a8fsIvwaStHhAWJEeVd1o1QD80CU6+ZdEXXSLbSsuLwJjkCBWqRQUVA==
 
-protoc@^32.1.0:
-  version "32.1.0"
-  resolved "https://registry.yarnpkg.com/protoc/-/protoc-32.1.0.tgz#c3e6230aca544de1e7d1fe44672f6a680218912a"
-  integrity sha512-yICJJCGHJLM9ao5W2V4CGp1d7xuBsdHzgVDw6L8mdDtoIcqzN3arNPOm9Jx4Ufp5vfhQfJGkNUDo6mm/SLPdXw==
+protoc@^36.2.0:
+  version "36.2.0"
+  resolved "https://registry.yarnpkg.com/protoc/-/protoc-36.2.0.tgz#0c043338f72131f07e40da2428121a31600d76c6"
+  integrity sha512-wEkV74KVGrLQOAN95DUcqFNMEBmDRdrPxV+dXoUWmPXEW4f9yVeX6Xgif3FNGC/MMHc3/HsFTDB3LQWBsBUUtA==
 
 randombytes@^2.1.0:
   version "2.1.0"
