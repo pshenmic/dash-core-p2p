@@ -18,10 +18,13 @@ export const InventoryType = {
   CLSIG: 29,
   ISLOCK: 30,
   ISDLOCK: 31,
+  DSQ: 32,
 } as const;
 
 export const InventoryTypeName: string[] = ['ERROR', 'TX', 'BLOCK', 'FILTERED_BLOCK'];
 
+InventoryTypeName[InventoryType.DSTX] = 'DSTX';
+InventoryTypeName[InventoryType.DSQ] = 'DSQ';
 export class Inventory {
   type: number;
   hash: Uint8Array;
@@ -46,6 +49,14 @@ export class Inventory {
       hashBuf = hash as Uint8Array;
     }
     return new Inventory({ type, hash: hashBuf });
+  }
+
+  static forDSTX(hash: Uint8Array | string): Inventory {
+    return Inventory.forItem(InventoryType.DSTX, hash);
+  }
+
+  static forDSQ(hash: Uint8Array | string): Inventory {
+    return Inventory.forItem(InventoryType.DSQ, hash);
   }
 
   static forBlock(hash: Uint8Array | string): Inventory {

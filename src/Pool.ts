@@ -109,6 +109,7 @@ export class Pool extends EventEmitter {
     'filterclear', 'getmnlistd', 'mnlistdiff', 'islock', 'isdlock', 'clsig',
     'getcfilters', 'cfilter', 'getcfheaders', 'cfheaders', 'getcfcheckpt', 'cfcheckpt',
     'notfound', 'ssc', 'govsync', 'govobj', 'govobjvote',
+    'dsq', 'dssu', 'dsf', 'dsc', 'dstx', 'senddsq', 'dsa', 'dsi', 'dss',
     'parseerror',
   ];
 
