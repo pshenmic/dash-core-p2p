@@ -361,10 +361,10 @@ cross-spawn@^7.0.6:
     shebang-command "^2.0.0"
     which "^2.0.1"
 
-dash-core-sdk@1.1.7:
-  version "1.1.7"
-  resolved "https://registry.yarnpkg.com/dash-core-sdk/-/dash-core-sdk-1.1.7.tgz#eb99cf2b82fda2f2cc15412ed221f6c7f786aad3"
-  integrity sha512-LRCixjo9gOqHvnd7WzNEA3I2MFHWw/BLtruuM4fbaqLoLir7wCKrs+TwPW9zw1hHNj74AU73wk73vTrFo43tvg==
+dash-core-sdk@1.1.8:
+  version "1.1.8"
+  resolved "https://registry.yarnpkg.com/dash-core-sdk/-/dash-core-sdk-1.1.8.tgz#af4033de3c125734dd6760aae7239742fc03fb21"
+  integrity sha512-kN0c1QQ5Nkt1qimc8XJYJeXF2zEvWOXJcGizEMP2CRj2yXkC4oZYg5w9DC12f22uBP2Dh2bOcAZ7MaEb9yHw1w==
   dependencies:
     "@dashevo/x11-hash-js" "^1.0.2"
     "@noble/curves" "^2.0.1"
