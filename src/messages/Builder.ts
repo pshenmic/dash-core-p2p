@@ -1,3 +1,11 @@
+import { DSTxMessage } from './commands/DSTxMessage.js';
+import { SendDSQueueMessage } from './commands/SendDSQueueMessage.js';
+import { DSStatusUpdateMessage } from './commands/DSStatusUpdateMessage.js';
+import { DSCompleteMessage } from './commands/DSCompleteMessage.js';
+import { DSFinalTxMessage } from './commands/DSFinalTxMessage.js';
+import { DSSignFinalTxMessage } from './commands/DSSignFinalTxMessage.js';
+import { DSVinMessage } from './commands/DSVinMessage.js';
+import { DSAcceptMessage } from './commands/DSAcceptMessage.js';
 import { Networks, type Network } from '../Network.js';
 import { Inventory } from '../Inventory.js';
 import type { MessageOptions } from './Message.js';
@@ -58,6 +66,8 @@ export type MessageFactory<T = unknown, M extends Message = Message> = {
   (arg?: T): M;
   fromBytes(bytes: Uint8Array): M;
   forTransaction?: (hash: Uint8Array | string) => M;
+  forDSTX?: (hash: Uint8Array | string) => M;
+  forDSQ?: (hash: Uint8Array | string) => M;
   forBlock?: (hash: Uint8Array | string) => M;
   forFilteredBlock?: (hash: Uint8Array | string) => M;
 };
@@ -65,6 +75,8 @@ export type MessageFactory<T = unknown, M extends Message = Message> = {
 /** Factory for an inventory command (getdata, inv, notfound). */
 export type InventoryMessageFactory<T = unknown, M extends Message = Message> = MessageFactory<T, M> & {
   forTransaction(hash: Uint8Array | string): M;
+  forDSTX(hash: Uint8Array | string): M;
+  forDSQ(hash: Uint8Array | string): M;
   forBlock(hash: Uint8Array | string): M;
   forFilteredBlock(hash: Uint8Array | string): M;
 };
@@ -105,6 +117,14 @@ const COMMAND_MAP = {
   getheaders: GetHeadersMessage,
   mempool: MemPoolMessage,
   getaddr: GetAddrMessage,
+  dsa: DSAcceptMessage,
+  dsi: DSVinMessage,
+  dss: DSSignFinalTxMessage,
+  dsf: DSFinalTxMessage,
+  dsc: DSCompleteMessage,
+  dssu: DSStatusUpdateMessage,
+  senddsq: SendDSQueueMessage,
+  dstx: DSTxMessage,
   dsq: DSQueueMessage,
   ssc: SyncStatusCountMessage,
   ix: TXLockRequestMessage,
@@ -151,6 +171,14 @@ const COMMAND_NAMES = {
   getheaders: 'GetHeaders',
   mempool: 'MemPool',
   getaddr: 'GetAddr',
+  dsa: 'DSAccept',
+  dsi: 'DSVin',
+  dss: 'DSSignFinalTx',
+  dsf: 'DSFinalTx',
+  dsc: 'DSComplete',
+  dssu: 'DSStatusUpdate',
+  senddsq: 'SendDSQueue',
+  dstx: 'DSTx',
   dsq: 'DSQueue',
   ssc: 'SyncStatusCount',
   ix: 'TXLockRequest',
@@ -210,7 +238,6 @@ export function builder(options?: BuilderOptions): Builder {
     commandsMap: { ...COMMAND_NAMES },
     unsupportedCommands: [
       'qsendrecsigs',
-      'senddsq',
       'sendcmpct',
       'txlvote',
       'spork',
@@ -226,13 +253,6 @@ export function builder(options?: BuilderOptions): Builder {
       'mn quorum',
       'mnb',
       'mnp',
-      'dsa',
-      'dsi',
-      'dsf',
-      'dss',
-      'dsc',
-      'dssu',
-      'dstx',
       'dseg',
       // Masternode/quorum DKG and auth commands — safe to ignore in an SPV
       // client that only cares about txs, blocks, and filter matches.
@@ -275,6 +295,10 @@ export function builder(options?: BuilderOptions): Builder {
     cmd.forTransaction = function forTransaction(hash) {
       return new (COMMAND_MAP[command]!)([Inventory.forTransaction(hash)], opts as MessageOptions);
     };
+
+    cmd.forDSTX = (hash) => new COMMAND_MAP[command]([Inventory.forDSTX(hash)], opts as MessageOptions);
+
+    cmd.forDSQ = (hash) => new COMMAND_MAP[command]([Inventory.forDSQ(hash)], opts as MessageOptions);
 
     cmd.forBlock = function forBlock(hash) {
       return new (COMMAND_MAP[command]!)([Inventory.forBlock(hash)], opts as MessageOptions);

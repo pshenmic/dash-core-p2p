@@ -116,3 +116,17 @@ export { GovObjMessage } from './messages/commands/GovObjMessage.js';
 export { GovObjVoteMessage } from './messages/commands/GovObjVoteMessage.js';
 export { NotFoundMessage } from './messages/commands/NotFoundMessage.js';
 
+
+export * from './coinjoin/types.js';
+export * from './coinjoin/bls.js';
+export * from './messages/commands/DSAcceptMessage.js';
+export * from './messages/commands/DSVinMessage.js';
+export * from './messages/commands/DSSignFinalTxMessage.js';
+export * from './messages/commands/DSFinalTxMessage.js';
+export * from './messages/commands/DSCompleteMessage.js';
+export * from './messages/commands/DSStatusUpdateMessage.js';
+export * from './messages/commands/SendDSQueueMessage.js';
+export * from './messages/commands/DSQueueMessage.js';
+export * from './messages/commands/DSTxMessage.js';
+export * from './coinjoin/tracker.js';
+export * from './coinjoin/runner.js';

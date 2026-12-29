@@ -22,6 +22,9 @@ export class GetDataMessage extends Message {
     const parser = new BufferReader(payload);
     const count = parser.readVarintNum();
 
+    if (count > 50_000 || payload.length - parser.pos !== count * 36) {
+      throw new Error('Invalid inventory length');
+    }
     for (let i = 0; i < count; i++) {
       const type = parser.readUInt32LE();
       const hash = parser.read(32);
